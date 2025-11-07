@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة تسعير المنتجات - التجارة الإلكترونية الجزائر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #333333;
+        }
+        .premium-card {
+            transition: all 0.3s ease;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .premium-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        .premium-input {
+            transition: all 0.2s ease;
+            background: #f9fafb;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+        .premium-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+        .premium-header {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+        }
+        .premium-price-card {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+        .premium-profit-card {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .premium-loss-card {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+        .premium-text {
+            font-weight: 500;
+        }
+        .premium-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        .premium-value {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+        }
+        /* خطوط أرقام واضحة */
+        .number-display {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- شريط أعلى يحتوي على اسم المطور وأيقونات التواصل -->
+        <div class="flex justify-between items-center mb-4 px-6 py-3 bg-white rounded-xl shadow-md border border-gray-200">
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-semibold text-gray-700">Made By Anouar</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- أيقونة إنستغرام الحقيقية -->
+                <a href="https://www.instagram.com/messadia.anouar/" target="_blank" class="text-gray-600 hover:text-pink-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.847.07 3.252.148 4.771 1.691 4.919 4.919.058 1.263.069 1.643.069 4.847v.004c0 3.204-.012 3.584-.069 4.847-.149 3.225-1.664 4.771-4.919 4.919-1.263.058-1.643.069-4.847.069h-.004c-3.204 0-3.584-.012-4.847-.069-3.26-.15-4.771-1.699-4.919-4.92-.057-1.266-.069-1.649-.069-4.849v-.004c0-3.204.012-3.584.069-4.847.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.649-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.695.073 7.053.014 8.333 0 8.741 0 12v.004c0 3.259.014 3.667.072 4.947.2 4.358 2.623 6.78 6.98 6.98.276.01.685.022 1.774.022h.004c3.259 0 3.667-.014 4.947-.072 4.358-.2 6.78-2.623 6.98-6.98.01-.276.022-.685.022-1.775v-.004c0-3.259-.014-3.667-.072-4.947-.2-4.358-2.623-6.78-6.98-6.98-.276-.01-.685-.022-1.775-.022H12zm0 5.838a6.162 6.162 0 110 12.324 6.162 6.162 0 010-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 110 2.88 1.44 1.44 0 010-2.88z"/>
+                    </svg>
+                </a>
+                <!-- أيقونة تليجرام الحقيقية -->
+                <a href="https://t.me/digital_verse12" target="_blank" class="text-gray-600 hover:text-blue-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden premium-card">
+            <!-- Header -->
+            <div class="premium-header p-6 text-white">
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <h1 class="text-3xl font-bold">أداة تسعير المنتجات</h1>
+                </div>
+                <p class="text-center text-blue-100">التجارة الإلكترونية - الجزائر 🇩🇿</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 p-6">
+                <!-- المدخلات -->
+                <div class="space-y-4">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                        معلومات المنتج
+                    </h2>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">اسم المنتج</label>
+                        <input type="text" id="productName" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="أدخل اسم المنتج">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">سعر الشراء بالجملة (دج)</label>
+                        <input type="number" id="wholesalePrice" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="مثال: 800" oninput="calculate()">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">سعر الصرف (دج/$)</label>
+                        <input type="number" id="exchangeRate" value="245" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="245" oninput="calculate()">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">نسبة التأكيد (%)</label>
+                            <input type="number" id="confirmRate" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="مثال: 60" oninput="calculate()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">نسبة التوصيل (%)</label>
+                            <input type="number" id="deliveryRate" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="مثال: 80" oninput="calculate()">
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+                        <h3 class="font-bold text-blue-900 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            معلومات الحملة الإعلانية
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">الكوست على كل طلب ($)</label>
+                                <input type="number" step="0.01" id="costPerOrder" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none premium-input" placeholder="مثال: 1" oninput="calculate()">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">Amount Spend a Day - المبلغ المصروف يومياً ($)</label>
+                                <input type="number" id="dailyAdSpend" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none premium-input" placeholder="مثال: 20" oninput="calculate()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تم إعادته إلى حقل إدخال عادي -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">COD Fulfilment (اختياري) - دج</label>
+                        <input type="number" id="additionalCosts" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-emerald-500 focus:outline-none premium-input" placeholder="مثال: 250" oninput="calculate()">
+                        <p class="text-xs text-gray-500 mt-1">💡 تكاليف تأكيد و توصيل أو أي مصاريف إضافية</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">هامش الربح (دج) - قابل للتعديل</label>
+                        <input type="number" id="profitMarginInput" class="w-full px-4 py-3 border-2 border-blue-300 rounded-lg focus:border-blue-500 focus:outline-none bg-blue-50 font-bold text-lg premium-input" placeholder="أدخل هامش الربح المطلوب" oninput="onProfitMarginChange()">
+                        <p class="text-xs text-gray-500 mt-1">💡 أدخل هامش الربح وسيتم حساب السعر النهائي تلقائياً</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 premium-label">السعر النهائي للبيع (دج) - قابل للتعديل</label>
+                        <input type="number" id="finalPrice" class="w-full px-4 py-3 border-2 border-emerald-300 rounded-lg focus:border-emerald-500 focus:outline-none bg-emerald-50 font-bold text-lg premium-input" placeholder="أدخل السعر أو اتركه فارغاً" oninput="onFinalPriceChange()">
+                        <p class="text-xs text-gray-500 mt-1">💡 أدخل السعر مباشرة ليتم حساب هامش الربح تلقائياً</p>
+                    </div>
+                </div>
+
+                <!-- النتائج -->
+                <div class="space-y-4">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        النتائج والتحليل
+                    </h2>
+
+                    <!-- تحذير الخسارة -->
+                    <div id="lossWarning" class="bg-red-100 border-2 border-red-500 p-4 rounded-lg flex items-center gap-3 hidden">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <div>
+                            <p class="font-bold text-red-900">⚠️ تحذير: أنت في خسارة!</p>
+                            <p class="text-sm text-red-700">ارفع السعر أو قلل التكاليف</p>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات الطلبات اليومية -->
+                    <div class="bg-purple-50 p-4 rounded-lg border-2 border-purple-200 premium-card">
+                        <h3 class="font-bold text-purple-900 mb-3">📊 إحصائيات يومية</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الطلبات في الموقع يومياً:</span>
+                                <span class="font-bold text-purple-900 number-display" id="dailyOrders">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الطلبات المؤكدة:</span>
+                                <span class="font-bold text-purple-900 number-display" id="confirmedOrders">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الطلبات المستلمة:</span>
+                                <span class="font-bold text-green-600 number-display" id="deliveredOrders">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">عدد الرتور (تقريبي):</span>
+                                <span class="font-bold text-red-600 number-display" id="returnedOrders">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">نسبة الروتور:</span>
+                                <span class="font-bold text-red-600 number-display" id="returnRate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الكوست -->
+                    <div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200 premium-card">
+                        <h3 class="font-bold text-blue-900 mb-3">💰 تحليل الكوست</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الكوست على كل طلب (موقع):</span>
+                                <span class="font-bold text-blue-900 number-display" id="costPerOrderDisplay">$0</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-blue-100 p-2 rounded">
+                                <span class="text-gray-700 font-semibold premium-label">الكوست النهائي الحقيقي:</span>
+                                <div class="text-left">
+                                    <div class="font-bold text-blue-900 number-display" id="finalCostPerOrder">$0</div>
+                                    <div class="text-xs text-blue-700" id="finalCostDZD">(0 دج)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- التكاليف -->
+                    <div class="bg-orange-50 p-4 rounded-lg border-2 border-orange-200 premium-card">
+                        <h3 class="font-bold text-orange-900 mb-3">📦 تفصيل التكاليف</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">سعر المنتج بالجملة:</span>
+                                <span class="font-bold number-display" id="wholesalePriceDisplay">0 دج</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الكوست الإعلاني:</span>
+                                <span class="font-bold number-display" id="adCostDisplay">0 دج</span>
+                            </div>
+                            <div id="additionalCostsRow" class="flex justify-between hidden">
+                                <span class="text-gray-700 premium-label">COD Fulfilment:</span>
+                                <span class="font-bold number-display" id="additionalCostsDisplay">0 دج</span>
+                            </div>
+                            <div class="border-t-2 border-orange-300 pt-2 mt-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-800 font-bold premium-label">إجمالي التكلفة:</span>
+                                    <span class="font-bold text-orange-900 text-lg number-display" id="totalCost">0 دج</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- السعر وهامش الربح -->
+                    <div id="priceCard" class="p-6 rounded-lg text-white shadow-lg premium-price-card">
+                        <h3 class="font-bold text-xl mb-4 text-center">💎 السعر والربح</h3>
+                        <div class="text-center space-y-3">
+                            <div>
+                                <div class="text-sm opacity-90">السعر النهائي</div>
+                                <div class="text-5xl font-bold mb-1 number-display" id="finalPriceDisplay">0</div>
+                                <div class="text-xl">دينار جزائري</div>
+                            </div>
+                            <div class="border-t border-white/30 pt-3">
+                                <div class="text-sm opacity-90 mb-1">هامش الربح</div>
+                                <div class="text-3xl font-bold number-display" id="profitMarginDisplay">0 دج</div>
+                            </div>
+                            <div class="mt-3 rounded p-3 bg-white/20">
+                                <div class="text-sm mb-1">الربح الصافي لكل طلبية</div>
+                                <div class="text-2xl font-bold number-display" id="netProfitDisplay">0 دج</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الربح اليومي -->
+                    <div id="dailyProfitCard" class="p-6 rounded-lg shadow-lg border-2 bg-green-50 border-green-300 premium-card">
+                        <h3 class="font-bold text-xl mb-4 text-center text-green-900">💵 الربح الصافي اليومي</h3>
+                        <div class="text-center">
+                            <div class="text-sm text-gray-600 mb-2" id="dailyProfitCalc">0 طلبية مستلمة × 0 دج</div>
+                            <div class="text-5xl font-bold text-green-600 number-display" id="dailyNetProfit">0</div>
+                            <div class="text-xl mt-2 text-gray-700">دينار جزائري / يوم</div>
+                        </div>
+                    </div>
+
+                    <!-- ROI -->
+                    <div class="bg-indigo-50 p-4 rounded-lg border-2 border-indigo-200 premium-card">
+                        <h3 class="font-bold text-indigo-900 mb-3">📈 عائد الاستثمار (ROI)</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">الإيرادات اليومية:</span>
+                                <span class="font-bold text-green-700 number-display" id="revenue">0 دج</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700 premium-label">إجمالي التكاليف:</span>
+                                <span class="font-bold text-red-700 number-display" id="totalDailyCosts">0 دج</span>
+                            </div>
+                            <div class="border-t-2 border-indigo-300 pt-2 mt-2">
+                                <div class="flex justify-between items-center bg-indigo-100 p-3 rounded">
+                                    <span class="text-gray-800 font-bold premium-label">ROI:</span>
+                                    <span class="font-bold text-2xl text-green-600 number-display" id="roi">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gray-100 p-4 text-center text-sm text-gray-600 border-t">
+                <p>🚀 أداة احترافية لحساب تسعير المنتجات في التجارة الإلكترونية بالجزائر</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditingPrice = false;
+        let isEditingMargin = false;
+
+        function onProfitMarginChange() {
+            isEditingMargin = true;
+            isEditingPrice = false;
+            document.getElementById('finalPrice').value = '';
+            calculate();
+        }
+
+        function onFinalPriceChange() {
+            isEditingPrice = true;
+            isEditingMargin = false;
+            document.getElementById('profitMarginInput').value = '';
+            calculate();
+        }
+
+        function calculate() {
+            const wholesale = parseFloat(document.getElementById('wholesalePrice').value) || 0;
+            const exchange = parseFloat(document.getElementById('exchangeRate').value) || 245;
+            const confirm = parseFloat(document.getElementById('confirmRate').value) || 0;
+            const delivery = parseFloat(document.getElementById('deliveryRate').value) || 0;
+            const dailyAd = parseFloat(document.getElementById('dailyAdSpend').value) || 0;
+            const costPer = parseFloat(document.getElementById('costPerOrder').value) || 0;
+            const additionalCostsValue = parseFloat(document.getElementById('additionalCosts').value) || 0;
+
+            // حساب عدد الطلبات
+            const dailyOrders = costPer > 0 ? dailyAd / costPer : 0;
+            const confirmedOrders = dailyOrders * (confirm / 100);
+            const deliveredOrders = confirmedOrders * (delivery / 100);
+            const returnedOrders = confirmedOrders - deliveredOrders;
+            const returnRate = (100 - confirm) + (confirm * (100 - delivery) / 100);
+
+            // الكوست النهائي
+            const finalCostPerOrder = deliveredOrders > 0 ? dailyAd / deliveredOrders : 0;
+            const finalCostDZD = finalCostPerOrder * exchange;
+
+            // التكلفة الإجمالية
+            const totalCost = wholesale + finalCostDZD + additionalCostsValue;
+
+            // حساب السعر وهامش الربح
+            let calculatedFinalPrice = 0;
+            let profitMargin = 0;
+            let netProfit = 0;
+
+            const profitMarginInput = document.getElementById('profitMarginInput').value;
+            const finalPriceInput = document.getElementById('finalPrice').value;
+
+            if (isEditingMargin && profitMarginInput !== '') {
+                profitMargin = parseFloat(profitMarginInput) || 0;
+                calculatedFinalPrice = totalCost + profitMargin;
+                netProfit = profitMargin;
+            } else if (isEditingPrice && finalPriceInput !== '') {
+                calculatedFinalPrice = parseFloat(finalPriceInput) || 0;
+                profitMargin = calculatedFinalPrice - totalCost;
+                netProfit = profitMargin;
+            } else {
+                calculatedFinalPrice = totalCost;
+                netProfit = 0;
+            }
+
+            // الربح الصافي اليومي
+            const dailyNetProfit = netProfit * deliveredOrders;
+
+            // حساب ROI
+            const revenue = deliveredOrders * calculatedFinalPrice;
+            const totalDailyCosts = (wholesale * deliveredOrders) + (dailyAd * exchange) + (additionalCostsValue * deliveredOrders);
+            const roi = totalDailyCosts > 0 ? ((revenue - totalDailyCosts) / totalDailyCosts) * 100 : 0;
+
+            // تحديث العرض
+            document.getElementById('dailyOrders').textContent = dailyOrders.toFixed(2);
+            document.getElementById('confirmedOrders').textContent = confirmedOrders.toFixed(2);
+            document.getElementById('deliveredOrders').textContent = deliveredOrders.toFixed(2);
+            document.getElementById('returnedOrders').textContent = returnedOrders.toFixed(0);
+            document.getElementById('returnRate').textContent = returnRate.toFixed(2) + '%';
+            document.getElementById('costPerOrderDisplay').textContent = '$' + costPer.toFixed(2);
+            document.getElementById('finalCostPerOrder').textContent = '$' + finalCostPerOrder.toFixed(2);
+            document.getElementById('finalCostDZD').textContent = '(' + finalCostDZD.toFixed(2) + ' دج)';
+            document.getElementById('wholesalePriceDisplay').textContent = wholesale.toFixed(2) + ' دج';
+            document.getElementById('adCostDisplay').textContent = finalCostDZD.toFixed(2) + ' دج';
+            document.getElementById('totalCost').textContent = totalCost.toFixed(2) + ' دج';
+            document.getElementById('finalPriceDisplay').textContent = calculatedFinalPrice.toFixed(2);
+            document.getElementById('profitMarginDisplay').textContent = profitMargin.toFixed(2) + ' دج';
+            document.getElementById('netProfitDisplay').textContent = netProfit.toFixed(2) + ' دج';
+            document.getElementById('dailyProfitCalc').textContent = deliveredOrders.toFixed(2) + ' طلبية مستلمة × ' + netProfit.toFixed(2) + ' دج';
+            document.getElementById('dailyNetProfit').textContent = dailyNetProfit.toFixed(2);
+            document.getElementById('revenue').textContent = revenue.toFixed(2) + ' دج';
+            document.getElementById('totalDailyCosts').textContent = totalDailyCosts.toFixed(2) + ' دج';
+            document.getElementById('roi').textContent = roi.toFixed(2) + '%';
+
+            // إظهار/إخفاء تكلفة COD Fulfilment
+            if (additionalCostsValue > 0) {
+                document.getElementById('additionalCostsRow').classList.remove('hidden');
+                document.getElementById('additionalCostsDisplay').textContent = additionalCostsValue.toFixed(2) + ' دج';
+            } else {
+                document.getElementById('additionalCostsRow').classList.add('hidden');
+            }
+
+            // تحديث تحذير الخسارة
+            const lossWarning = document.getElementById('lossWarning');
+            const priceCard = document.getElementById('priceCard');
+            const dailyProfitCard = document.getElementById('dailyProfitCard');
+            const roiElement = document.getElementById('roi');
+
+            if (netProfit < 0) {
+                lossWarning.classList.remove('hidden');
+                priceCard.className = 'p-6 rounded-lg text-white shadow-lg premium-loss-card';
+                dailyProfitCard.className = 'p-6 rounded-lg shadow-lg border-2 bg-red-50 border-red-300 premium-card';
+                document.getElementById('dailyNetProfit').className = 'text-5xl font-bold text-red-600 number-display';
+                document.getElementById('profitMarginDisplay').className = 'text-3xl font-bold text-red-200 number-display';
+                document.getElementById('netProfitDisplay').className = 'text-2xl font-bold text-red-100 number-display';
+                roiElement.className = 'font-bold text-2xl text-red-600 number-display';
+            } else {
+                lossWarning.classList.add('hidden');
+                priceCard.className = 'p-6 rounded-lg text-white shadow-lg premium-price-card';
+                dailyProfitCard.className = 'p-6 rounded-lg shadow-lg border-2 bg-green-50 border-green-300 premium-card';
+                document.getElementById('dailyNetProfit').className = 'text-5xl font-bold text-green-600 number-display';
+                document.getElementById('profitMarginDisplay').className = 'text-3xl font-bold number-display';
+                document.getElementById('netProfitDisplay').className = 'text-2xl font-bold number-display';
+                roiElement.className = 'font-bold text-2xl text-green-600 number-display';
+            }
+
+            // تحديث لون ROI
+            if (roi < 0) {
+                roiElement.className = 'font-bold text-2xl text-red-600 number-display';
+            }
+        }
+
+        // تشغيل الحساب عند تحميل الصفحة
+        calculate();
+    </script>
+</body>
+</html>
